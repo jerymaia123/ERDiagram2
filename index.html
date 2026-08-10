@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Database Documentation</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">DB</div>
+
+            <div>
+                <h2>Database Docs</h2>
+                <span>MySQL Schema</span>
+            </div>
+        </div>
+
+
+        <nav class="navigation">
+
+            <button class="nav-item active" data-section="diagram">
+                <span>◇</span>
+                ER Diagram
+            </button>
+
+            <button class="nav-item" data-section="normalized">
+                <span>▦</span>
+                Normalized Schema
+            </button>
+
+            <button class="nav-item" data-section="sql">
+                <span>▤</span>
+                SQL Scripts
+            </button>
+
+            <button class="nav-item" data-section="queries">
+                <span>⌘</span>
+                Sample Queries
+            </button>
+
+        </nav>
+
+
+        <div class="sidebar-footer">
+            <span>Database Project</span>
+            <small>MySQL / SQL</small>
+        </div>
+
+    </aside>
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <main class="main-content">
+
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div>
+                <h1 id="pageTitle">ER Diagram</h1>
+                <p id="pageDescription">
+                    Entity Relationship Diagram of the database.
+                </p>
+            </div>
+
+            <div class="top-actions">
+
+                <button id="zoomOut" class="control-button">
+                    −
+                </button>
+
+                <span id="zoomLevel">
+                    100%
+                </span>
+
+                <button id="zoomIn" class="control-button">
+                    +
+                </button>
+
+                <button id="resetView" class="control-button reset">
+                    Reset
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================
+             ER DIAGRAM SECTION
+        ========================== -->
+
+        <section id="diagramSection" class="content-section active">
+
+            <div class="diagram-info">
+
+                <div class="info-card">
+                    <strong>4</strong>
+                    <span>Tables</span>
+                </div>
+
+                <div class="info-card">
+                    <strong>4</strong>
+                    <span>Relationships</span>
+                </div>
+
+                <div class="info-card">
+                    <strong>PK</strong>
+                    <span>Primary Keys</span>
+                </div>
+
+                <div class="info-card">
+                    <strong>FK</strong>
+                    <span>Foreign Keys</span>
+                </div>
+
+            </div>
+
+
+            <div id="diagramViewport" class="diagram-viewport">
+
+                <div id="diagramCanvas" class="diagram-canvas">
+
+                    <svg class="relationship-svg">
+
+                        <defs>
+
+                            <marker
+                                id="arrow"
+                                viewBox="0 0 10 10"
+                                refX="9"
+                                refY="5"
+                                markerWidth="7"
+                                markerHeight="7"
+                                orient="auto"
+                            >
+                                <path
+                                    d="M 0 0 L 10 5 L 0 10 Z"
+                                    fill="#64748b"
+                                ></path>
+                            </marker>
+
+                        </defs>
+
+
+                        <line
+                            id="lineStudentsUsers"
+                            class="relationship-line"
+                            marker-end="url(#arrow)"
+                        ></line>
+
+                        <line
+                            id="lineAnnouncementsUsers"
+                            class="relationship-line"
+                            marker-end="url(#arrow)"
+                        ></line>
+
+                        <line
+                            id="lineGateStudent"
+                            class="relationship-line"
+                            marker-end="url(#arrow)"
+                        ></line>
+
+                        <line
+                            id="lineGateGuard"
+                            class="relationship-line"
+                            marker-end="url(#arrow)"
+                        ></line>
+
+                    </svg>
+
+
+                    <!-- USERS -->
+
+                    <div id="users" class="entity-card">
+
+                        <div class="entity-header">
+                            <span>▣</span>
+                            <span>users</span>
+                        </div>
+
+                        <div class="fields">
+
+                            <div class="field primary">
+                                <span class="key">PK</span>
+                                <span class="field-name">id</span>
+                                <span class="field-type">INT</span>
+                            </div>
+
+                            <div class="field unique">
+                                <span class="key">UQ</span>
+                                <span class="field-name">username</span>
+                                <span class="field-type">VARCHAR(50)</span>
+                            </div>
+
+                            <div class="field">
+                                <span></span>
+                                <span class="field-name">password</span>
+                                <span class="field-type">VARCHAR(255)</span>
+                            </div>
+
+                            <div class="field">
+                                <span></span>
+                                <span class="field-name">role</span>
+                                <span class="field-type">ENUM</span>
+                            </div>
+
+                            <div class="field">
+                                <span></span>
+                                <span class="field-name">status</span>
+                                <span class="field-type">ENUM</span>
+                            </div>
+
+                            <div class="field">
+                                <span></span>
+                                <span class="field-name">created_at</span>
+                                <span class="field-type">TIMESTAMP</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- STUDENTS -->
+
+                    <div id="students" class="entity-card">
+
+                        <div class="entity-header">
+                            <span>▣</span>
+                            <span>students</span>
+                        </div>
+
+                        <div class="fields">
+
+                            <div class="field primary">
+                                <span class="key">PK</span>
+                                <span class="field-name">id</span>
+                                <span class="field-type">INT</span>
+                            </div>
+
+                            <div class="field foreign">
+                                <span class="key">FK</span>
+                                <span class="field-name">user_id</span>
+                                <span class="field-type">INT</span>
+                            </div>
+
+                            <div class="field unique">
+                                <span class="key">UQ</span>
+                                <span class="field-name">student_id</span>
+                                <span class="field-type">VARCHAR(30)</span>
+                            </div>
+
+                            <div class="field">
+                                <span></span>
+                                <span class="field-name">first_name</span>
+                                <span class="field-type">VARCHAR(50)</span>
+                            </div>
+
+                            <div class="field">
+                                <span></span>
+                                <span class="field-name">middle_name</span>
+                                <span class="field-type">VARCHAR(50)</span>
+                            </div>
+
+                            <div class="field">
+                                <span></span>
+                                <span class="field-name">last_name</span>
+                                <span class="field-type">VARCHAR(50)</span>
+                            </div>
+
+                            <div class="field">
+                                <span></span>
+                                <span class="field-name">birth_date</span>
+                                <span class="field-type">DATE</span>
+                            </div>
+
+                            <div class="field">
+                                <span></span>
+                                <span class="field-name">gender</span>
+                                <span class="field-type">VARCHAR(20)</span>
+                            </div>
+
+                            <div class="field">
+                                <span></span>
+                                <span class="field-name">grade_level</span>
+                                <span class="field-type">VARCHAR(30)</span>
+                            </div>
+
+                            <div class="field">
+                                <span></span>
+                                <span class="field-name">section</span>
+                                <span class="field-type">VARCHAR(50)</span>
+                            </div>
+
+                            <div class="field">
+                                <span></span>
+                                <span class="field-name">contact_number</span>
+                                <span class="field-type">VARCHAR(30)</span>
+                            </div>
+
+                            <div class="field">
+                                <span></span>
+                                <span class="field-name">email</span>
+                                <span class="field-type">VARCHAR(100)</span>
+                            </div>
+
+                            <div class="field">
+                                <span></span>
+                                <span class="field-name">address</span>
+                                <span class="field-type">TEXT</span>
+                            </div>
+
+                            <div class="field">
+                                <span></span>
+                                <span class="field-name">photo</span>
+                                <span class="field-type">VARCHAR(255)</span>
+                            </div>
+
+                            <div class="field">
+                                <span></span>
+                                <span class="field-name">enrollment_status</span>
+                                <span class="field-type">ENUM</span>
+                            </div>
+
+                            <div class="field unique">
+                                <span class="key">UQ</span>
+                                <span class="field-name">qr_token</span>
+                                <span class="field-type">VARCHAR(255)</span>
+                            </div>
+
+                            <div class="field">
+                                <span></span>
+                                <span class="field-name">created_at</span>
+                                <span class="field-type">TIMESTAMP</span>
+                            </div>
+
+                            <div class="field">
+                                <span></span>
+                                <span class="field-name">updated_at</span>
+                                <span class="field-type">TIMESTAMP</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ANNOUNCEMENTS -->
+
+                    <div id="announcements" class="entity-card">
+
+                        <div class="entity-header">
+                            <span>▣</span>
+                            <span>announcements</span>
+                        </div>
+
+                        <div class="fields">
+
+                            <div class="field primary">
+                                <span class="key">PK</span>
+                                <span class="field-name">id</span>
+                                <span class="field-type">INT</span>
+                            </div>
+
+                            <div class="field">
+                                <span></span>
+                                <span class="field-name">title</span>
+                                <span class="field-type">VARCHAR(150)</span>
+                            </div>
+
+                            <div class="field">
+                                <span></span>
+                                <span class="field-name">content</span>
+                                <span class="field-type">TEXT</span>
+                            </div>
+
+                            <div class="field foreign">
+                                <span class="key">FK</span>
+                                <span class="field-name">posted_by</span>
+                                <span class="field-type">INT</span>
+                            </div>
+
+                            <div class="field">
+                                <span></span>
+                                <span class="field-name">created_at</span>
+                                <span class="field-type">TIMESTAMP</span>
+                            </div>
+
+                            <div class="field">
+                                <span></span>
+                                <span class="field-name">updated_at</span>
+                                <span class="field-type">TIMESTAMP</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- GATE LOGS -->
+
+                    <div id="gate_logs" class="entity-card">
+
+                        <div class="entity-header">
+                            <span>▣</span>
+                            <span>gate_logs</span>
+                        </div>
+
+                        <div class="fields">
+
+                            <div class="field primary">
+                                <span class="key">PK</span>
+                                <span class="field-name">id</span>
+                                <span class="field-type">INT</span>
+                            </div>
+
+                            <div class="field foreign">
+                                <span class="key">FK</span>
+                                <span class="field-name">student_id</span>
+                                <span class="field-type">INT</span>
+                            </div>
+
+                            <div class="field foreign">
+                                <span class="key">FK</span>
+                                <span class="field-name">guard_id</span>
+                                <span class="field-type">INT</span>
+                            </div>
+
+                            <div class="field">
+                                <span></span>
+                                <span class="field-name">action</span>
+                                <span class="field-type">ENUM</span>
+                            </div>
+
+                            <div class="field">
+                                <span></span>
+                                <span class="field-name">gate</span>
+                                <span class="field-type">VARCHAR(100)</span>
+                            </div>
+
+                            <div class="field">
+                                <span></span>
+                                <span class="field-name">status</span>
+                                <span class="field-type">ENUM</span>
+                            </div>
+
+                            <div class="field">
+                                <span></span>
+                                <span class="field-name">scanned_at</span>
+                                <span class="field-type">TIMESTAMP</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             NORMALIZED SCHEMA
+        ========================== -->
+
+        <section id="normalizedSection" class="content-section">
+
+            <div class="section-heading">
+
+                <h2>Normalized Database Schema</h2>
+
+                <p>
+                    The database is designed to reduce redundancy,
+                    improve data integrity, and maintain relationships
+                    between related entities.
+                </p>
+
+            </div>
+
+
+            <div class="normalization-grid">
+
+                <article class="normalization-card">
+
+                    <div class="normalization-number">
+                        1NF
+                    </div>
+
+                    <h3>First Normal Form</h3>
+
+                    <p>
+                        Each column contains atomic values and each
+                        record has a unique identifier.
+                    </p>
+
+                    <ul>
+                        <li>Each table has a primary key.</li>
+                        <li>No repeating groups.</li>
+                        <li>Fields contain single values.</li>
+                    </ul>
+
+                </article>
+
+
+                <article class="normalization-card">
+
+                    <div class="normalization-number">
+                        2NF
+                    </div>
+
+                    <h3>Second Normal Form</h3>
+
+                    <p>
+                        The database is in 1NF and non-key attributes
+                        depend on the complete primary key.
+                    </p>
+
+                    <ul>
+                        <li>Student information belongs to students.</li>
+                        <li>User authentication belongs to users.</li>
+                        <li>Gate transactions belong to gate_logs.</li>
+                    </ul>
+
+                </article>
+
+
+                <article class="normalization-card">
+
+                    <div class="normalization-number">
+                        3NF
+                    </div>
+
+                    <h3>Third Normal Form</h3>
+
+                    <p>
+                        Non-key attributes do not depend on other
+                        non-key attributes.
+                    </p>
+
+                    <ul>
+                        <li>User information is separated from student data.</li>
+                        <li>Announcement authors reference users.</li>
+                        <li>Gate logs reference students and guards.</li>
+                    </ul>
+
+                </article>
+
+            </div>
+
+
+            <div class="schema-container">
+
+                <h2>Normalized Tables</h2>
+
+                <div class="schema-table">
+
+                    <div class="schema-row schema-header">
+                        <span>Table</span>
+                        <span>Primary Key</span>
+                        <span>Foreign Keys</span>
+                        <span>Purpose</span>
+                    </div>
+
+                    <div class="schema-row">
+                        <span><strong>users</strong></span>
+                        <span>id</span>
+                        <span>—</span>
+                        <span>Stores authentication and account information.</span>
+                    </div>
+
+                    <div class="schema-row">
+                        <span><strong>students</strong></span>
+                        <span>id</span>
+                        <span>user_id → users.id</span>
+                        <span>Stores student profile information.</span>
+                    </div>
+
+                    <div class="schema-row">
+                        <span><strong>announcements</strong></span>
+                        <span>id</span>
+                        <span>posted_by → users.id</span>
+                        <span>Stores announcements and their authors.</span>
+                    </div>
+
+                    <div class="schema-row">
+                        <span><strong>gate_logs</strong></span>
+                        <span>id</span>
+                        <span>student_id → students.id<br>guard_id → users.id</span>
+                        <span>Stores student gate entry and exit records.</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="relationship-container">
+
+                <h2>Relationships</h2>
+
+                <div class="relationship-list">
+
+                    <div>
+                        <strong>users → students</strong>
+                        <span>One user account can be associated with one student.</span>
+                    </div>
+
+                    <div>
+                        <strong>users → announcements</strong>
+                        <span>A user can create many announcements.</span>
+                    </div>
+
+                    <div>
+                        <strong>students → gate_logs</strong>
+                        <span>A student can have many gate log records.</span>
+                    </div>
+
+                    <div>
+                        <strong>users → gate_logs</strong>
+                        <span>A guard can process many gate log records.</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             SQL SCRIPTS
+        ========================== -->
+
+        <section id="sqlSection" class="content-section">
+
+            <div class="section-heading">
+
+                <h2>SQL Scripts</h2>
+
+                <p>
+                    Complete MySQL script for creating the normalized
+                    database structure.
+                </p>
+
+            </div>
+
+
+            <div class="code-container">
+
+                <div class="code-header">
+
+                    <span>school_database.sql</span>
+
+                    <button
+                        class="copy-button"
+                        data-copy="databaseSql"
+                    >
+                        Copy
+                    </button>
+
+                </div>
+
+
+                <pre id="databaseSql"><code>CREATE DATABASE IF NOT EXISTS school_database;
+
+USE school_database;
+
+
+-- ==========================================
+-- USERS TABLE
+-- ==========================================
+
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+
+    username VARCHAR(50) NOT NULL UNIQUE,
+
+    password VARCHAR(255) NOT NULL,
+
+    role ENUM('student', 'faculty', 'guard') NOT NULL,
+
+    status ENUM('active', 'inactive')
+        NOT NULL DEFAULT 'active',
+
+    created_at TIMESTAMP
+        DEFAULT CURRENT_TIMESTAMP
+);
+
+
+-- ==========================================
+-- STUDENTS TABLE
+-- ==========================================
+
+CREATE TABLE students (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+
+    user_id INT NOT NULL UNIQUE,
+
+    student_id VARCHAR(30) NOT NULL UNIQUE,
+
+    first_name VARCHAR(50) NOT NULL,
+
+    middle_name VARCHAR(50),
+
+    last_name VARCHAR(50) NOT NULL,
+
+    birth_date DATE,
+
+    gender VARCHAR(20),
+
+    grade_level VARCHAR(30),
+
+    section VARCHAR(50),
+
+    contact_number VARCHAR(30),
+
+    email VARCHAR(100),
+
+    address TEXT,
+
+    photo VARCHAR(255),
+
+    enrollment_status ENUM('active', 'inactive')
+        NOT NULL DEFAULT 'active',
+
+    qr_token VARCHAR(255) NOT NULL UNIQUE,
+
+    created_at TIMESTAMP
+        DEFAULT CURRENT_TIMESTAMP,
+
+    updated_at TIMESTAMP
+        DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_students_user
+        FOREIGN KEY (user_id)
+        REFERENCES users(id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);
+
+
+-- ==========================================
+-- ANNOUNCEMENTS TABLE
+-- ==========================================
+
+CREATE TABLE announcements (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+
+    title VARCHAR(150) NOT NULL,
+
+    content TEXT NOT NULL,
+
+    posted_by INT NOT NULL,
+
+    created_at TIMESTAMP
+        DEFAULT CURRENT_TIMESTAMP,
+
+    updated_at TIMESTAMP
+        DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_announcements_user
+        FOREIGN KEY (posted_by)
+        REFERENCES users(id)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE
+);
+
+
+-- ==========================================
+-- GATE LOGS TABLE
+-- ==========================================
+
+CREATE TABLE gate_logs (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+
+    student_id INT NOT NULL,
+
+    guard_id INT NOT NULL,
+
+    action ENUM('entry', 'exit') NOT NULL,
+
+    gate VARCHAR(100)
+        DEFAULT 'Main Gate',
+
+    status ENUM('allowed', 'denied') NOT NULL,
+
+    scanned_at TIMESTAMP
+        DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_gate_logs_student
+        FOREIGN KEY (student_id)
+        REFERENCES students(id)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE,
+
+    CONSTRAINT fk_gate_logs_guard
+        FOREIGN KEY (guard_id)
+        REFERENCES users(id)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE
+);
+
+
+-- ==========================================
+-- INDEXES
+-- ==========================================
+
+CREATE INDEX idx_students_name
+ON students(last_name, first_name);
+
+CREATE INDEX idx_gate_logs_student
+ON gate_logs(student_id);
+
+CREATE INDEX idx_gate_logs_guard
+ON gate_logs(guard_id);
+
+CREATE INDEX idx_gate_logs_date
+ON gate_logs(scanned_at);
+
+CREATE INDEX idx_announcements_posted_by
+ON announcements(posted_by);</code></pre>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             SAMPLE QUERIES
+        ========================== -->
+
+        <section id="queriesSection" class="content-section">
+
+            <div class="section-heading">
+
+                <h2>Sample SQL Queries</h2>
+
+                <p>
+                    Example queries for testing and working with
+                    the database.
+                </p>
+
+            </div>
+
+
+            <div class="query-grid">
+
+
+                <!-- QUERY 1 -->
+
+                <article class="query-card">
+
+                    <div class="query-title">
+                        <h3>1. View All Users</h3>
+
+                        <button
+                            class="copy-button"
+                            data-copy="query1"
+                        >
+                            Copy
+                        </button>
+                    </div>
+
+                    <pre id="query1"><code>SELECT *
+FROM users
+ORDER BY created_at DESC;</code></pre>
+
+                </article>
+
+
+                <!-- QUERY 2 -->
+
+                <article class="query-card">
+
+                    <div class="query-title">
+                        <h3>2. View All Students</h3>
+
+                        <button
+                            class="copy-button"
+                            data-copy="query2"
+                        >
+                            Copy
+                        </button>
+                    </div>
+
+                    <pre id="query2"><code>SELECT
+    student_id,
+    first_name,
+    middle_name,
+    last_name,
+    grade_level,
+    section,
+    enrollment_status
+FROM students
+ORDER BY last_name, first_name;</code></pre>
+
+                </article>
+
+
+                <!-- QUERY 3 -->
+
+                <article class="query-card">
+
+                    <div class="query-title">
+                        <h3>3. Student + User Account</h3>
+
+                        <button
+                            class="copy-button"
+                            data-copy="query3"
+                        >
+                            Copy
+                        </button>
+                    </div>
+
+                    <pre id="query3"><code>SELECT
+    s.student_id,
+    s.first_name,
+    s.last_name,
+    s.grade_level,
+    s.section,
+    u.username,
+    u.status
+FROM students s
+INNER JOIN users u
+    ON s.user_id = u.id;</code></pre>
+
+                </article>
+
+
+                <!-- QUERY 4 -->
+
+                <article class="query-card">
+
+                    <div class="query-title">
+                        <h3>4. Student Gate History</h3>
+
+                        <button
+                            class="copy-button"
+                            data-copy="query4"
+                        >
+                            Copy
+                        </button>
+                    </div>
+
+                    <pre id="query4"><code>SELECT
+    s.student_id,
+    s.first_name,
+    s.last_name,
+    g.action,
+    g.gate,
+    g.status,
+    g.scanned_at
+FROM gate_logs g
+INNER JOIN students s
+    ON g.student_id = s.id
+WHERE s.student_id = 'STU-001'
+ORDER BY g.scanned_at DESC;</code></pre>
+
+                </article>
+
+
+                <!-- QUERY 5 -->
+
+                <article class="query-card">
+
+                    <div class="query-title">
+                        <h3>5. Gate Logs With Guard</h3>
+
+                        <button
+                            class="copy-button"
+                            data-copy="query5"
+                        >
+                            Copy
+                        </button>
+                    </div>
+
+                    <pre id="query5"><code>SELECT
+    s.student_id,
+    CONCAT(
+        s.first_name,
+        ' ',
+        s.last_name
+    ) AS student_name,
+
+    u.username AS guard,
+
+    g.action,
+    g.gate,
+    g.status,
+    g.scanned_at
+
+FROM gate_logs g
+
+INNER JOIN students s
+    ON g.student_id = s.id
+
+INNER JOIN users u
+    ON g.guard_id = u.id
+
+ORDER BY g.scanned_at DESC;</code></pre>
+
+                </article>
+
+
+                <!-- QUERY 6 -->
+
+                <article class="query-card">
+
+                    <div class="query-title">
+                        <h3>6. Active Students</h3>
+
+                        <button
+                            class="copy-button"
+                            data-copy="query6"
+                        >
+                            Copy
+                        </button>
+                    </div>
+
+                    <pre id="query6"><code>SELECT
+    student_id,
+    first_name,
+    last_name,
+    grade_level,
+    section
+FROM students
+WHERE enrollment_status = 'active'
+ORDER BY grade_level, section, last_name;</code></pre>
+
+                </article>
+
+
+                <!-- QUERY 7 -->
+
+                <article class="query-card">
+
+                    <div class="query-title">
+                        <h3>7. Allowed Entries Today</h3>
+
+                        <button
+                            class="copy-button"
+                            data-copy="query7"
+                        >
+                            Copy
+                        </button>
+                    </div>
+
+                    <pre id="query7"><code>SELECT
+    s.student_id,
+    CONCAT(
+        s.first_name,
+        ' ',
+        s.last_name
+    ) AS student_name,
+    g.gate,
+    g.scanned_at
+
+FROM gate_logs g
+
+INNER JOIN students s
+    ON g.student_id = s.id
+
+WHERE g.action = 'entry'
+AND g.status = 'allowed'
+AND DATE(g.scanned_at) = CURDATE()
+
+ORDER BY g.scanned_at DESC;</code></pre>
+
+                </article>
+
+
+                <!-- QUERY 8 -->
+
+                <article class="query-card">
+
+                    <div class="query-title">
+                        <h3>8. Denied Gate Attempts</h3>
+
+                        <button
+                            class="copy-button"
+                            data-copy="query8"
+                        >
+                            Copy
+                        </button>
+                    </div>
+
+                    <pre id="query8"><code>SELECT
+    s.student_id,
+    CONCAT(
+        s.first_name,
+        ' ',
+        s.last_name
+    ) AS student_name,
+
+    u.username AS guard,
+
+    g.gate,
+    g.status,
+    g.scanned_at
+
+FROM gate_logs g
+
+INNER JOIN students s
+    ON g.student_id = s.id
+
+INNER JOIN users u
+    ON g.guard_id = u.id
+
+WHERE g.status = 'denied'
+
+ORDER BY g.scanned_at DESC;</code></pre>
+
+                </article>
+
+
+                <!-- QUERY 9 -->
+
+                <article class="query-card">
+
+                    <div class="query-title">
+                        <h3>9. Insert New User</h3>
+
+                        <button
+                            class="copy-button"
+                            data-copy="query9"
+                        >
+                            Copy
+                        </button>
+                    </div>
+
+                    <pre id="query9"><code>INSERT INTO users (
+    username,
+    password,
+    role
+)
+VALUES (
+    'student001',
+    'hashed_password_here',
+    'student'
+);</code></pre>
+
+                </article>
+
+
+                <!-- QUERY 10 -->
+
+                <article class="query-card">
+
+                    <div class="query-title">
+                        <h3>10. Update Student Status</h3>
+
+                        <button
+                            class="copy-button"
+                            data-copy="query10"
+                        >
+                            Copy
+                        </button>
+                    </div>
+
+                    <pre id="query10"><code>UPDATE students
+SET enrollment_status = 'inactive'
+WHERE student_id = 'STU-001';</code></pre>
+
+                </article>
+
+
+                <!-- QUERY 11 -->
+
+                <article class="query-card">
+
+                    <div class="query-title">
+                        <h3>11. Count Students by Grade</h3>
+
+                        <button
+                            class="copy-button"
+                            data-copy="query11"
+                        >
+                            Copy
+                        </button>
+                    </div>
+
+                    <pre id="query11"><code>SELECT
+    grade_level,
+    COUNT(*) AS total_students
+FROM students
+WHERE enrollment_status = 'active'
+GROUP BY grade_level
+ORDER BY grade_level;</code></pre>
+
+                </article>
+
+
+                <!-- QUERY 12 -->
+
+                <article class="query-card">
+
+                    <div class="query-title">
+                        <h3>12. Latest Announcements</h3>
+
+                        <button
+                            class="copy-button"
+                            data-copy="query12"
+                        >
+                            Copy
+                        </button>
+                    </div>
+
+                    <pre id="query12"><code>SELECT
+    a.title,
+    a.content,
+    u.username AS posted_by,
+    a.created_at
+
+FROM announcements a
+
+INNER JOIN users u
+    ON a.posted_by = u.id
+
+ORDER BY a.created_at DESC;</code></pre>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
